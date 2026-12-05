@@ -87,38 +87,41 @@ def http_get(url: str, timeout: int = 20) -> bytes:
 
 
 def recuperer_cotation(ticker: str) -> dict | None:
-    """Recupere le cours actuel et les performances 1 jour / 1 mois / 1 an."""
+    """Recupere le cours et les performances 1 jour / 1 mois / 1 / 5 / 10 ans."""
     url = (
         f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ticker)}"
-        "?range=1y&interval=1d"
+        "?range=10y&interval=1d"
     )
     try:
         donnees = json.loads(http_get(url))
         meta = donnees["chart"]["result"][0]["meta"]
         horodatages = donnees["chart"]["result"][0].get("timestamp") or []
-        clotures = donnees["chart"]["result"][0]["indicators"]["quote"][0].get("close") or []
-        clotures = [c for c in clotures if c is not None]
+        clotures_brutes = donnees["chart"]["result"][0]["indicators"]["quote"][0].get("close") or []
+        points = [(t, c) for t, c in zip(horodatages, clotures_brutes) if c is not None]
     except Exception:
         return None
 
     cours = meta.get("regularMarketPrice")
-    if cours is None:
+    if cours is None or not points:
         return None
 
-    def performance(nb_seances: int) -> float | None:
-        if len(clotures) > nb_seances:
-            base = clotures[-1 - nb_seances]
-            return (cours / base - 1) * 100 if base else None
+    def performance(jours: int) -> float | None:
+        cible = points[-1][0] - jours * 86400
+        for t, c in points:
+            if t >= cible:
+                return (cours / c - 1) * 100
         return None
 
-    precedent = clotures[-1] if clotures else meta.get("previousClose")
+    precedent = points[-1][1]
     return {
         "ticker": ticker,
         "cours": cours,
         "devise": meta.get("currency", ""),
         "jour": (cours / precedent - 1) * 100 if precedent else None,
-        "mois": performance(21),
-        "an": performance(252),
+        "mois": performance(30),
+        "an": performance(365),
+        "5a": performance(5 * 365 + 1),
+        "10a": performance(10 * 365 + 2),
     }
 
 
@@ -163,12 +166,12 @@ def ligne_cotation(cotation: dict, label: str, indice: bool) -> str:
     nom = f"{html.escape(label)} <code>{html.escape(cotation['ticker'])}</code>"
     cours = f"{cotation['cours']:,.2f}".replace(",", " ").replace(".", ",")
     devise = html.escape(cotation.get("devise") or "")
+    cles = ("jour", "mois", "an", "5a", "10a") if indice else ("jour", "mois", "an")
+    cellules = "".join(f"<td>{formater_pourcent(cotation[c])}</td>" for c in cles)
     return (
         f"<tr class=\"{'indice' if indice else ''}\">"
         f"<td>{nom}</td><td>{cours}\u202f{devise}</td>"
-        f"<td>{formater_pourcent(cotation['jour'])}</td>"
-        f"<td>{formater_pourcent(cotation['mois'])}</td>"
-        f"<td>{formater_pourcent(cotation['an'])}</td></tr>"
+        f"{cellules}</tr>"
     )
 
 
@@ -255,7 +258,7 @@ conseiller en gestion de patrimoine agréé avant toute décision.
 
 <h2>Indices mondiaux</h2>
 <table>
-<tr><th>Indice</th><th>Cours</th><th>1 jour</th><th>1 mois</th><th>1 an</th></tr>
+<tr><th>Indice</th><th>Cours</th><th>1 jour</th><th>1 mois</th><th>1 an</th><th>5 ans</th><th>10 ans</th></tr>
 {lignes_indices}
 </table>
 

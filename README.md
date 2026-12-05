@@ -6,7 +6,7 @@ actualités classées par **horizon d'investissement** (court / moyen / long ter
 ## Ce que contient le site
 
 - **Indices mondiaux** : CAC 40, S&P 500, Nasdaq, Dow Jones, Euro Stoxx 50, Nikkei 225 —
-  cours et performances 1 jour / 1 mois / 1 an
+  cours et performances 1 jour / 1 mois / 1 an / 5 ans / 10 ans
 - **Actions suivies** : LVMH, Airbus, TotalEnergies, L'Oréal, Sanofi, BNP Paribas,
   Apple, Microsoft, NVIDIA, Amazon
 - **Actualités en 3 sections** : chaque titre est classé par mots-clés selon l'horizon
