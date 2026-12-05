@@ -111,7 +111,7 @@ def recuperer_cotation(ticker: str) -> dict | None:
             return (cours / base - 1) * 100 if base else None
         return None
 
-    precedent = meta.get("chartPreviousClose") or meta.get("previousClose")
+    precedent = clotures[-1] if clotures else meta.get("previousClose")
     return {
         "ticker": ticker,
         "cours": cours,
