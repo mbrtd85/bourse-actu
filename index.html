@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bourse Actu — Veille boursière</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 60rem; padding: 1rem; line-height: 1.5; }
+h1 { margin-bottom: 0; }
+.maj { color: gray; font-size: .9rem; }
+.avertissement { border: 2px solid #c88; background: #fdf3f3; border-radius: 8px; padding: .75rem 1rem; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; margin: .5rem 0 1.5rem; }
+th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid #ddd; }
+tr.indice { font-weight: 600; background: rgba(0,0,0,.03); }
+.positif { color: #1a7f37; font-weight: 600; }
+.negatif { color: #c0392b; font-weight: 600; }
+.neutre { color: gray; }
+section h2 { border-bottom: 2px solid currentColor; padding-bottom: .3rem; }
+ul { list-style: none; padding: 0; }
+.carte { background: rgba(0,0,0,.04); border-radius: 8px; padding: .6rem .8rem; margin: .5rem 0; display: flex; gap: .6rem; align-items: baseline; flex-wrap: wrap; }
+.carte a { text-decoration: none; }
+.carte a:hover { text-decoration: underline; }
+.badge { background: #24292f; color: #fff; border-radius: 6px; padding: .1rem .45rem; font-size: .8rem; }
+time { color: gray; font-size: .8rem; margin-left: auto; }
+code { font-size: .8rem; color: gray; }
+footer { color: gray; font-size: .85rem; margin-top: 2rem; border-top: 1px solid #ddd; padding-top: 1rem; }
+@media (prefers-color-scheme: dark) {
+  body { background: #111; color: #eee; }
+  tr.indice, .carte { background: rgba(255,255,255,.06); }
+  th, td, footer { border-color: #333; }
+  .avertissement { background: #2a1d1d; }
+}
+</style>
+</head>
+<body>
+<h1>📈 Bourse Actu</h1>
+<p class="maj">Généré le 05/12/2026 à 08:35 UTC — données publiques Yahoo Finance</p>
+
+<div class="avertissement">
+<strong>⚠️ Avertissement :</strong> cette page est un outil de <em>veille informative</em>.
+Elle ne constitue <strong>pas un conseil en investissement</strong> ni une recommandation
+personnalisée. Les performances passées ne préjugent pas des performances futures.
+Tout investissement en bourse comporte un risque de perte en capital. Consultez un
+conseiller en gestion de patrimoine agréé avant toute décision.
+</div>
+
+<h2>Indices mondiaux</h2>
+<table>
+<tr><th>Indice</th><th>Cours</th><th>1 jour</th><th>1 mois</th><th>1 an</th></tr>
+<tr class="indice"><td>CAC 40 <code>^FCHI</code></td><td>8 347,40 EUR</td><td><span class="positif">+2.77 %</span></td><td><span class="positif">+1.73 %</span></td><td><span class="positif">+3.66 %</span></td></tr>
+<tr class="indice"><td>S&amp;P 500 <code>^GSPC</code></td><td>7 297,07 USD</td><td><span class="positif">+6.42 %</span></td><td><span class="negatif">-5.09 %</span></td><td><span class="neutre">—</span></td></tr>
+<tr class="indice"><td>Nasdaq <code>^IXIC</code></td><td>24 186,78 USD</td><td><span class="positif">+2.90 %</span></td><td><span class="negatif">-6.02 %</span></td><td><span class="neutre">—</span></td></tr>
+<tr class="indice"><td>Dow Jones <code>^DJI</code></td><td>50 760,80 USD</td><td><span class="positif">+6.08 %</span></td><td><span class="negatif">-4.86 %</span></td><td><span class="neutre">—</span></td></tr>
+<tr class="indice"><td>Euro Stoxx 50 <code>^STOXX50E</code></td><td>6 201,54 EUR</td><td><span class="positif">+8.45 %</span></td><td><span class="negatif">-0.48 %</span></td><td><span class="neutre">—</span></td></tr>
+<tr class="indice"><td>Nikkei 225 <code>^N225</code></td><td>59 944,73 JPY</td><td><span class="positif">+17.47 %</span></td><td><span class="negatif">-3.61 %</span></td><td><span class="neutre">—</span></td></tr>
+</table>
+
+<h2>Actions suivies</h2>
+<table>
+<tr><th>Action</th><th>Cours</th><th>1 jour</th><th>1 mois</th><th>1 an</th></tr>
+<tr class=""><td>LVMH <code>MC.PA</code></td><td>396,65 EUR</td><td><span class="negatif">-37.35 %</span></td><td><span class="negatif">-4.71 %</span></td><td><span class="negatif">-36.56 %</span></td></tr>
+<tr class=""><td>Airbus <code>AIR.PA</code></td><td>200,85 EUR</td><td><span class="positif">+1.94 %</span></td><td><span class="positif">+0.37 %</span></td><td><span class="positif">+1.40 %</span></td></tr>
+<tr class=""><td>TotalEnergies <code>TTE.PA</code></td><td>80,55 EUR</td><td><span class="positif">+40.87 %</span></td><td><span class="negatif">-1.25 %</span></td><td><span class="positif">+43.02 %</span></td></tr>
+<tr class=""><td>L&#x27;Oréal <code>OR.PA</code></td><td>463,90 EUR</td><td><span class="positif">+25.79 %</span></td><td><span class="positif">+4.31 %</span></td><td><span class="positif">+26.97 %</span></td></tr>
+<tr class=""><td>Sanofi <code>SAN.PA</code></td><td>99,63 EUR</td><td><span class="positif">+17.81 %</span></td><td><span class="positif">+18.47 %</span></td><td><span class="positif">+19.17 %</span></td></tr>
+<tr class=""><td>BNP Paribas <code>BNP.PA</code></td><td>93,44 EUR</td><td><span class="positif">+23.45 %</span></td><td><span class="positif">+1.90 %</span></td><td><span class="positif">+22.27 %</span></td></tr>
+<tr class=""><td>Apple <code>AAPL</code></td><td>345,87 USD</td><td><span class="positif">+23.22 %</span></td><td><span class="negatif">-1.04 %</span></td><td><span class="neutre">—</span></td></tr>
+<tr class=""><td>Microsoft <code>MSFT</code></td><td>450,00 USD</td><td><span class="negatif">-6.41 %</span></td><td><span class="negatif">-19.04 %</span></td><td><span class="neutre">—</span></td></tr>
+<tr class=""><td>NVIDIA <code>NVDA</code></td><td>138,81 USD</td><td><span class="negatif">-24.30 %</span></td><td><span class="negatif">-30.64 %</span></td><td><span class="neutre">—</span></td></tr>
+<tr class=""><td>Amazon <code>AMZN</code></td><td>254,52 USD</td><td><span class="positif">+11.09 %</span></td><td><span class="negatif">-4.33 %</span></td><td><span class="neutre">—</span></td></tr>
+</table>
+
+<section><h2>Court terme (jours / semaines)</h2><p>Actualités à effet immédiat : résultats, annonces, variations brutales.</p><ul><li class="carte">Aucune actualité récupérée pour cet horizon.</li></ul></section><section><h2>Moyen terme (mois)</h2><p>Tendances sectorielles, guidance, cycles économiques, publications semestrielles.</p><ul><li class="carte moyen"><span class="badge">MC.PA</span><a href="https://fr.finance.yahoo.com/actualites/bernard-arnault-pourra-diriger-holding-215535918.html?.tsrc=rss" target="_blank" rel="noopener">Bernard Arnault pourra diriger la holding familiale de LVMH jusqu&#x27;à ses 95 ans</a><time>Wed, 25 Nov 2026 21:55:35 +0000</time></li>
+<li class="carte moyen"><span class="badge">BNP.PA</span><a href="https://fr.finance.yahoo.com/actualites/notification-2026-l-acpr-relative-173000200.html?.tsrc=rss" target="_blank" rel="noopener">Notification 2026 de l’ACPR  relative au classement de BNP Paribas parmi les G-SIBs</a><time>Wed, 25 Nov 2026 17:30:00 +0000</time></li>
+<li class="carte moyen"><span class="badge">AIR.PA</span><a href="https://fr.finance.yahoo.com/actualites/latecoere-extension-maturit%C3%A9-pge-pr%C3%AAts-170000135.html?.tsrc=rss" target="_blank" rel="noopener">Latecoere : Extension de la maturité des PGE (Prêts Garantis par l’Etat)</a><time>Wed, 25 Nov 2026 17:00:00 +0000</time></li>
+<li class="carte moyen"><span class="badge">AAPL</span><a href="https://fr.finance.yahoo.com/actualites/panne-apple-touche-icloud-apple-092028236.html?.tsrc=rss" target="_blank" rel="noopener">Une panne Apple touche iCloud et Apple Pay lors d’une série de perturbations technologiques aux États-Unis</a><time>Wed, 18 Nov 2026 09:20:28 +0000</time></li>
+<li class="carte moyen"><span class="badge">AMZN</span><a href="https://fr.finance.yahoo.com/actualites/amazon-va-investir-7-milliards-082500197.html?.tsrc=rss" target="_blank" rel="noopener">Amazon va investir 7 milliards de dollars en Inde dans les énergies renouvelables</a><time>Wed, 18 Nov 2026 08:25:00 +0000</time></li>
+<li class="carte moyen"><span class="badge">BNP.PA</span><a href="https://fr.finance.yahoo.com/actualites/bnl-bnp-paribas-vise-rendement-065942589.html?.tsrc=rss" target="_blank" rel="noopener">BNL de BNP Paribas vise un rendement des fonds propres de plus de 20% d’ici 2030</a><time>Wed, 18 Nov 2026 06:59:42 +0000</time></li>
+<li class="carte moyen"><span class="badge">BNP.PA</span><a href="https://fr.finance.yahoo.com/actualites/bnp-paribas-bnp-paribas-repositionne-060500662.html?.tsrc=rss" target="_blank" rel="noopener">BNP Paribas SA : BNP PARIBAS REPOSITIONNE STRATÉGIQUEMENT BNL  ET CIBLE UN RONE AVANT IMPÔT SUPÉRIEUR À 20 %  À L’HORIZON 2030</a><time>Wed, 18 Nov 2026 06:05:00 +0000</time></li>
+<li class="carte moyen"><span class="badge">AIR.PA</span><a href="https://fr.finance.yahoo.com/actualites/huit-g%C3%A9ants-industriels-europ%C3%A9ens-sengagent-202536139.html?.tsrc=rss" target="_blank" rel="noopener">Huit géants industriels européens s&#x27;engagent sur des projets &quot;pour gagner la course à l&#x27;IA&quot;</a><time>Wed, 02 Dec 2026 20:25:36 +0000</time></li>
+<li class="carte moyen"><span class="badge">SAN.PA</span><a href="https://fr.finance.yahoo.com/actualites/communiqu%C3%A9-presse-sanofi-nomme-khadija-063000762.html?.tsrc=rss" target="_blank" rel="noopener">Communiqué de presse : Sanofi nomme Khadija Ben Hammada au poste de Chief People Officer</a><time>Wed, 02 Dec 2026 06:30:00 +0000</time></li>
+<li class="carte moyen"><span class="badge">SAN.PA</span><a href="https://fr.finance.yahoo.com/actualites/bourse-paris-termine-proche-l%C3%A9quilibre-174007839.html?.tsrc=rss" target="_blank" rel="noopener">La Bourse de Paris termine proche de l&#x27;équilibre, Sanofi flambe de près de 10 %</a><time>Tue, 24 Nov 2026 17:40:07 +0000</time></li>
+<li class="carte moyen"><span class="badge">SAN.PA</span><a href="https://fr.finance.yahoo.com/actualites/bourse-paris-hausse-soutenue-sanofi-090919154.html?.tsrc=rss" target="_blank" rel="noopener">La Bourse de Paris en hausse, soutenue par Sanofi</a><time>Tue, 24 Nov 2026 09:09:19 +0000</time></li>
+<li class="carte moyen"><span class="badge">SAN.PA</span><a href="https://fr.finance.yahoo.com/actualites/sanofi-accord-acqu%C3%A9rir-insmed-41-071944613.html?.tsrc=rss" target="_blank" rel="noopener">Sanofi : Accord pour acquérir Insmed pour 41 milliards de dollars</a><time>Tue, 24 Nov 2026 07:19:44 +0000</time></li>
+<li class="carte moyen"><span class="badge">SAN.PA</span><a href="https://fr.finance.yahoo.com/actualites/communiqu%C3%A9-presse-sanofi-va-acqu%C3%A9rir-063000605.html?.tsrc=rss" target="_blank" rel="noopener">Communiqué de presse : Sanofi va acquérir Insmed, une étape stratégique qui renforce son avenir à long terme</a><time>Tue, 24 Nov 2026 06:30:00 +0000</time></li>
+<li class="carte moyen"><span class="badge">MC.PA</span><a href="https://fr.finance.yahoo.com/actualites/lvmh-d%C3%A9claration-transactions-actions-propres-164600658.html?.tsrc=rss" target="_blank" rel="noopener">LVMH :    Déclaration des transactions sur actions propres</a><time>Tue, 10 Nov 2026 16:46:00 +0000</time></li>
+<li class="carte moyen"><span class="badge">TTE.PA</span><a href="https://fr.finance.yahoo.com/actualites/totalenergies-d%C3%A9claration-transactions-actions-propres-070000144.html?.tsrc=rss" target="_blank" rel="noopener">TotalEnergies SE: Déclaration des Transactions sur Actions Propres</a><time>Tue, 10 Nov 2026 07:00:00 +0000</time></li>
+<li class="carte moyen"><span class="badge">OR.PA</span><a href="https://fr.finance.yahoo.com/actualites/d%C3%A9claration-nombre-total-droits-vote-155200673.html?.tsrc=rss" target="_blank" rel="noopener">Déclaration du nombre total de droits de vote et du nombre d’actions composant le capital au 31 octobre 2026</a><time>Tue, 03 Nov 2026 15:52:00 +0000</time></li>
+<li class="carte moyen"><span class="badge">MSFT</span><a href="https://fr.finance.yahoo.com/actualites/persistent-lance-programme-ding%C3%A9nierie-d%C3%A9ploy%C3%A9-231900204.html?.tsrc=rss" target="_blank" rel="noopener">Persistent lance un programme d&#x27;ingénierie déployé en avant-poste, intégré à Microsoft Foundry, afin d&#x27;accélérer l&#x27;adoption de l&#x27;IA agentique en entreprise</a><time>Tue, 01 Dec 2026 23:19:00 +0000</time></li>
+<li class="carte moyen"><span class="badge">MC.PA</span><a href="https://fr.finance.yahoo.com/actualites/lvmh-d%C3%A9claration-transactions-actions-propres-164600732.html?.tsrc=rss" target="_blank" rel="noopener">LVMH : Déclaration des transactions sur actions propres</a><time>Tue, 01 Dec 2026 16:46:00 +0000</time></li>
+<li class="carte moyen"><span class="badge">OR.PA</span><a href="https://fr.finance.yahoo.com/actualites/radancy-r%C3%A9invente-lexp%C3%A9rience-carri%C3%A8res-globale-140000131.html?.tsrc=rss" target="_blank" rel="noopener">Radancy réinvente l&#x27;expérience carrières globale à l&#x27;ère de l&#x27;IA</a><time>Tue, 01 Dec 2026 14:00:00 +0000</time></li>
+<li class="carte moyen"><span class="badge">MC.PA</span><a href="https://fr.finance.yahoo.com/actualites/lvmh-remanie-direction-louis-vuitton-080656495.html?.tsrc=rss" target="_blank" rel="noopener">LVMH remanie la direction de Louis Vuitton, dans un marché du luxe qui ralentit</a><time>Tue, 01 Dec 2026 08:06:56 +0000</time></li>
+<li class="carte moyen"><span class="badge">TTE.PA</span><a href="https://fr.finance.yahoo.com/actualites/totalenergies-d%C3%A9claration-transactions-actions-propres-070000600.html?.tsrc=rss" target="_blank" rel="noopener">TotalEnergies SE : Déclaration des Transactions sur Actions Propres</a><time>Tue, 01 Dec 2026 07:00:00 +0000</time></li>
+<li class="carte moyen"><span class="badge">^FCHI</span><a href="https://fr.finance.yahoo.com/actualites/bourse-paris-forte-hausse-jeudi-174316076.html?.tsrc=rss" target="_blank" rel="noopener">La Bourse de Paris en forte hausse jeudi</a><time>Thu, 26 Nov 2026 17:43:16 +0000</time></li>
+<li class="carte moyen"><span class="badge">TTE.PA</span><a href="https://fr.finance.yahoo.com/actualites/conf%C3%A9rence-paris-2026-r%C3%A9unira-d%C3%A9cideurs-070000275.html?.tsrc=rss" target="_blank" rel="noopener">La Conférence de Paris 2026 réunira les décideurs internationaux autour du thème « De l&#x27;incertitude à l&#x27;action »</a><time>Thu, 26 Nov 2026 07:00:00 +0000</time></li>
+<li class="carte moyen"><span class="badge">AMZN</span><a href="https://fr.finance.yahoo.com/actualites/niq-nomme-danny-lange-chris-215000109.html?.tsrc=rss" target="_blank" rel="noopener">NIQ nomme Danny Lange et Chris Tung membres de son conseil d’administration</a><time>Thu, 19 Nov 2026 21:50:00 +0000</time></li>
+<li class="carte moyen"><span class="badge">MSFT</span><a href="https://fr.finance.yahoo.com/actualites/niq-nomme-danny-lange-chris-215000109.html?.tsrc=rss" target="_blank" rel="noopener">NIQ nomme Danny Lange et Chris Tung membres de son conseil d’administration</a><time>Thu, 19 Nov 2026 21:50:00 +0000</time></li>
+<li class="carte moyen"><span class="badge">OR.PA</span><a href="https://fr.finance.yahoo.com/actualites/niq-nomme-danny-lange-chris-215000109.html?.tsrc=rss" target="_blank" rel="noopener">NIQ nomme Danny Lange et Chris Tung membres de son conseil d’administration</a><time>Thu, 19 Nov 2026 21:50:00 +0000</time></li>
+<li class="carte moyen"><span class="badge">MSFT</span><a href="https://fr.finance.yahoo.com/actualites/projet-d%C3%A9limination-carbone-north-star-202200876.html?.tsrc=rss" target="_blank" rel="noopener">Le projet d&#x27;élimination du carbone North Star retenu par le gouvernement du Canada dans le cadre d&#x27;un programme phare d&#x27;achat public d&#x27;élimination du carbone</a><time>Thu, 19 Nov 2026 20:22:00 +0000</time></li></ul></section><section><h2>Long terme (années)</h2><p>Fondamentaux, dividendes, transformations stratégiques, thèmes structurels.</p><ul><li class="carte long"><span class="badge">AIR.PA</span><a href="https://fr.finance.yahoo.com/actualites/euroatlantic-airways-int%C3%A8gre-second-a330-192400499.html?.tsrc=rss" target="_blank" rel="noopener">euroAtlantic Airways intègre un second A330-300 augmentant ainsi sa capacité en appareils gros-porteurs</a><time>Wed, 28 Oct 2026 19:24:00 +0000</time></li>
+<li class="carte long"><span class="badge">^FCHI</span><a href="https://fr.finance.yahoo.com/actualites/bourse-paris-termine-baisse-entra%C3%AEn%C3%A9e-170814378.html?.tsrc=rss" target="_blank" rel="noopener">La Bourse de Paris termine en baisse, entraînée par le décrochage de Wall Street</a><time>Wed, 25 Nov 2026 17:08:14 +0000</time></li>
+<li class="carte long"><span class="badge">^FCHI</span><a href="https://fr.finance.yahoo.com/actualites/bourse-paris-avance-entre-recul-091421625.html?.tsrc=rss" target="_blank" rel="noopener">La Bourse de Paris avance, entre recul du pétrole et inflation américaine</a><time>Wed, 25 Nov 2026 09:14:21 +0000</time></li>
+<li class="carte long"><span class="badge">AIR.PA</span><a href="https://fr.finance.yahoo.com/actualites/macron-chez-airbus-lundi-%C3%A0-192124350.html?.tsrc=rss" target="_blank" rel="noopener">Macron chez Airbus lundi à Toulouse</a><time>Wed, 18 Nov 2026 19:21:24 +0000</time></li>
+<li class="carte long"><span class="badge">AAPL</span><a href="https://fr.beincrypto.com/apple-harbor-macs-intelligence-artificielle-privee-serveurs/?.tsrc=rss" target="_blank" rel="noopener">Apple Harbor transforme les Mac en serveurs d’IA privés sans frais cloud</a><time>Wed, 11 Nov 2026 07:18:08 +0000</time></li>
+<li class="carte long"><span class="badge">^GSPC</span><a href="https://fr.finance.yahoo.com/actualites/wall-street-cl%C3%B4ture-direction-claire-214310807.html?.tsrc=rss" target="_blank" rel="noopener">Wall Street clôture sans direction claire, l&#x27;IA patine</a><time>Wed, 02 Dec 2026 21:43:10 +0000</time></li>
+<li class="carte long"><span class="badge">^GSPC</span><a href="https://fr.finance.yahoo.com/actualites/spacex-anthropic-d-abord-openai-170550234.html?.tsrc=rss" target="_blank" rel="noopener">SpaceX et Anthropic d’abord, OpenAI ensuite : comment les introductions en bourse drainent le capital du Bitcoin</a><time>Wed, 02 Dec 2026 17:05:50 +0000</time></li>
+<li class="carte long"><span class="badge">^GSPC</span><a href="https://fr.finance.yahoo.com/actualites/wall-street-ouvre-petite-forme-153244400.html?.tsrc=rss" target="_blank" rel="noopener">Wall Street ouvre en petite forme, affaiblie par Nvidia</a><time>Wed, 02 Dec 2026 15:32:44 +0000</time></li>
+<li class="carte long"><span class="badge">TTE.PA</span><a href="https://fr.finance.yahoo.com/actualites/allemagne-totalenergies-renforce-business-%C3%A9lectricit%C3%A9-080500825.html?.tsrc=rss" target="_blank" rel="noopener">Allemagne : TotalEnergies renforce son business Électricité avec l’acquisition des actifs solaires d’Enerparc</a><time>Wed, 02 Dec 2026 08:05:00 +0000</time></li>
+<li class="carte long"><span class="badge">BNP.PA</span><a href="https://fr.finance.yahoo.com/actualites/bnp-paribas-abaisse-note-micron-145304255.html?.tsrc=rss" target="_blank" rel="noopener">BNP Paribas abaisse sa note sur Micron en raison des risques sur les plans de capacité des hyperscalers</a><time>Tue, 24 Nov 2026 14:53:04 +0000</time></li>
+<li class="carte long"><span class="badge">AIR.PA</span><a href="https://fr.finance.yahoo.com/actualites/cerberus-capital-s-accorde-racheter-143550284.html?.tsrc=rss" target="_blank" rel="noopener">Cerberus Capital s’accorde pour racheter l’unité spatiale d’Airbus en Floride</a><time>Tue, 24 Nov 2026 14:35:50 +0000</time></li>
+<li class="carte long"><span class="badge">SAN.PA</span><a href="https://fr.finance.yahoo.com/actualites/sanofi-d%C3%A9bourse-37-6-milliards-101707471.html?.tsrc=rss" target="_blank" rel="noopener">Sanofi débourse 37,6 milliards d&#x27;euros pour acquérir l&#x27;américain Insmed et préparer son avenir</a><time>Tue, 24 Nov 2026 10:17:07 +0000</time></li>
+<li class="carte long"><span class="badge">AMZN</span><a href="https://fr.finance.yahoo.com/actualites/actions-amazon-chutent-apr%C3%A8s-%C3%A9mission-125337232.html?.tsrc=rss" target="_blank" rel="noopener">Les actions Amazon chutent après une émission obligataire de 13 milliards $</a><time>Tue, 01 Dec 2026 12:53:37 +0000</time></li>
+<li class="carte long"><span class="badge">TTE.PA</span><a href="https://fr.finance.yahoo.com/actualites/allemagne-totalenergies-rwe-fusionnent-trois-072000186.html?.tsrc=rss" target="_blank" rel="noopener">Allemagne : TotalEnergies et RWE fusionnent trois projets pour créer un cluster éolien en mer de 5 GW</a><time>Tue, 01 Dec 2026 07:20:00 +0000</time></li>
+<li class="carte long"><span class="badge">^FCHI</span><a href="https://fr.finance.yahoo.com/actualites/bourse-paris-rattrape-sursaut-am%C3%A9ricain-090121766.html?.tsrc=rss" target="_blank" rel="noopener">La Bourse de Paris rattrape le sursaut américain</a><time>Thu, 26 Nov 2026 09:01:21 +0000</time></li>
+<li class="carte long"><span class="badge">OR.PA</span><a href="https://fr.finance.yahoo.com/actualites/l-or%C3%A9al-r%C3%A9alise-succ%C3%A8s-%C3%A9mission-053500682.html?.tsrc=rss" target="_blank" rel="noopener">L’ORÉAL RÉALISE AVEC SUCCÈS UNE ÉMISSION OBLIGATAIRE EN TROIS TRANCHES POUR UN MONTANT TOTAL DE 2 MILLIARDS D’EUROS</a><time>Thu, 24 Sep 2026 05:35:00 +0000</time></li>
+<li class="carte long"><span class="badge">AIR.PA</span><a href="https://fr.finance.yahoo.com/actualites/motiv%C3%A9-effray%C3%A9-progr%C3%A8s-chinois-stimulent-133833500.html?.tsrc=rss" target="_blank" rel="noopener">&quot;Motivé, pas effrayé&quot;: les progrès chinois stimulent Airbus sur l&#x27;avion à hydrogène</a><time>Thu, 19 Nov 2026 17:29:21 +0000</time></li>
+<li class="carte long"><span class="badge">AMZN</span><a href="https://fr.finance.yahoo.com/actualites/amazon-contre-projet-r%C3%A9forme-livraisons-171320896.html?.tsrc=rss" target="_blank" rel="noopener">Amazon contre un projet de réforme des livraisons à New York</a><time>Thu, 19 Nov 2026 17:13:20 +0000</time></li></ul></section>
+
+<footer>
+Sources : Yahoo Finance (cotations et flux RSS). Page générée automatiquement par
+<code>build.py</code> — voir le <a href="https://github.com/mbrtd85/bourse-actu">dépôt</a>.
+</footer>
+</body>
+</html>
