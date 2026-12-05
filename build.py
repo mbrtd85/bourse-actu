@@ -162,9 +162,10 @@ def formater_pourcent(valeur: float | None) -> str:
 def ligne_cotation(cotation: dict, label: str, indice: bool) -> str:
     nom = f"{html.escape(label)} <code>{html.escape(cotation['ticker'])}</code>"
     cours = f"{cotation['cours']:,.2f}".replace(",", " ").replace(".", ",")
+    devise = html.escape(cotation.get("devise") or "")
     return (
         f"<tr class=\"{'indice' if indice else ''}\">"
-        f"<td>{nom}</td><td>{cours}\u202f{html.escape(cotation['devise'])}</td>"
+        f"<td>{nom}</td><td>{cours}\u202f{devise}</td>"
         f"<td>{formater_pourcent(cotation['jour'])}</td>"
         f"<td>{formater_pourcent(cotation['mois'])}</td>"
         f"<td>{formater_pourcent(cotation['an'])}</td></tr>"
